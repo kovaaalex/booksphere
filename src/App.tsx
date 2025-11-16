@@ -1,35 +1,39 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
+// src/App.tsx
+import { lazy, Suspense } from "react";
+import type { BestsellerList } from "@/types/books.types";
+import { useGetBooksQuery } from "@store/slices/bookSlice";
+import { LoadingState } from "@components/LoadingState/LoadingState";
+import { ErrorState } from "@components/ErrorState/ErrorState";
+import { AppHeader } from "@components/AppHeader/AppHeader";
+import "./App.css";
 
-function App() {
-  const [count, setCount] = useState(0)
+const BookList = lazy(() => import("@components/BookList/BookList"));
+
+const App = () => {
+  const { data, error, isLoading, refetch } = useGetBooksQuery("");
+
+  if (isLoading) return <LoadingState message="Загрузка данных..." />;
+  if (error)
+    return (
+      <ErrorState
+        message="Ошибка загрузки данных"
+        onRetry={() => refetch()}
+      />
+    );
 
   return (
-    <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
-      </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.tsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
-    </>
-  )
-}
+    <div className="app-container">
+      <AppHeader publishedDate={data?.results.published_date} />
 
-export default App
+      <main>
+        <Suspense fallback={<LoadingState message="Загрузка списка книг..." />}>
+          {data?.results?.lists?.map((list: BestsellerList) => (
+            <BookList key={list.list_id} list={list} />
+          ))}
+        </Suspense>
+      </main>
+    </div>
+  );
+};
+
+export default App;

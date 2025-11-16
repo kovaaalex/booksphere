@@ -1,0 +1,1 @@
+export const MAINURL = 'https://api.nytimes.com/svc';

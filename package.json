@@ -13,8 +13,13 @@
     "deploy": "gh-pages -d dist"
   },
   "lint-staged": {
-    "*.{ts,tsx}": ["eslint --fix", "prettier --write"],
-    "*.{json,css,md}": ["prettier --write"]
+    "*.{ts,tsx}": [
+      "eslint --fix",
+      "prettier --write"
+    ],
+    "*.{json,css,md}": [
+      "prettier --write"
+    ]
   },
   "dependencies": {
     "@reduxjs/toolkit": "^2.9.2",
@@ -23,6 +28,7 @@
     "react-dom": "^19.1.1",
     "react-hook-form": "^7.66.0",
     "react-redux": "^9.2.0",
+    "react-router": "^7.9.5",
     "react-router-dom": "^7.9.5"
   },
   "devDependencies": {
